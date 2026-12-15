@@ -1,0 +1,62 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": [
+      "es2022"
+    ],
+    "declaration": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": false,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+    "experimentalDecorators": true,
+    "strictPropertyInitialization": false,
+    "skipLibCheck": true,
+    "typeRoots": [
+      "./node_modules/@types"
+    ],
+    "baseUrl": "./",
+    "paths": {
+      "authorizationcodetransactionlayer": [
+        "mobile_app/layers/authorization_code"
+      ],
+      "opengatewaylayer": [
+        "mobile_app/layers/open_gateway"
+      ],
+      "opengatewaydemolayer": [
+        "mobile_app/layers/open_gateway_demo"
+      ],
+      "userphoneinfolayer": [
+        "mobile_app/layers/user_phone_info"
+      ],
+      "locationlayer": [
+        "mobile_app/layers/location-service"
+      ],
+      "carrierlookuplayer": [
+        "mobile_app/layers/carrier_lookup"
+      ],
+      "deleteuserphonelayar": [
+        "mobile_app/layers/delete_user_phone"
+      ],
+      "locationservicelayer": [
+        "mobile_app/layers/location-service"        
+      ],
+      "throttlinglayer": [
+        "alarms/layers/throttling_layer"
+      ],
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "cdk.out"
+  ]
+}

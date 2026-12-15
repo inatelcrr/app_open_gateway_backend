@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>Sign In - Open Gateway</title>
+</head>
+
+<header>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container-xl">
+            <div class="d-flex justify-content-between w-100">
+                <div class="d-flex align-items-center">
+                    <h6 class="navbar-brand mb-0"
+                        style="font-family: monospace; font-weight: 700; letter-spacing: 0.3rem;">
+                        xGMobile Inatel
+                    </h6>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<body>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" integrity="sha384-l4UPAMHGzl7zwogLW4nOwaU2XTk6oiM1jhCRQstZEndoIiA2I5bg6fST3wzBSRBD" crossorigin="anonymous">
+
+    <div class="container" style="max-width: 768px; padding: 2rem 0;">
+        <div class="card shadow" style="border-radius: 8px;">
+            <div class="card-body p-4">
+
+                <div class="text-center mb-4">
+                    <i class="bi bi-shield-check text-primary" style="font-size: 3.75rem;"></i>
+                    <h1 class="h4 mt-3 mb-2">Sign In</h1>
+                    <p class="text-muted">via Open Gateway</p>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="row g-3 justify-content-center">
+                    <div class="col-12 col-md-6">
+                        <div class="card border">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-telephone text-primary me-2"></i>
+                                    <h6 class="mb-0">Número de Telefone</h6>
+                                </div>
+                                <h5 class="text-primary" id="formattedPhone">{{PHONE_NUMBER}}</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="card border">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-broadcast text-primary me-2"></i>
+                                    <h6 class="mb-0">Operadora</h6>
+                                </div>
+                                <h5 class="text-primary" id="mobileCarrier">{{MOBILE_CARRIER}}</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="card border">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-info-circle text-info me-2"></i>
+                                    <h6 class="mb-0">Transaction ID</h6>
+                                </div>
+                                <small class="font-monospace bg-light p-2 rounded d-block"
+                                    style="word-break: break-all;">
+                                    {{TRANSACTION_ID}}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="button" class="btn btn-primary btn-lg px-4" onclick="startProcess()" id="verifyBtn">
+                        <i class="bi bi-shield-check me-2"></i>
+                        Sign In
+                    </button>
+                    <p class="text-muted mt-2" id="countdownTimer">Tempo restante: <span id="countdown">04:00</span></p>
+                    
+                    <div id="errorCard" class="mt-3 mx-auto" style="display: none; max-width: 400px;">
+                        <div class="card border border-danger bg-danger text-white">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-exclamation-triangle-fill text-white me-2"></i>
+                                    <h6 class="mb-0">Falha</h6>
+                                </div>
+                                <h5 class="text-white" id="errorMessage">""</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="networkModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Atenção</h5>
+                </div>
+                <div class="modal-body">
+                    <p>Certifique-se de estar conectado pela sua rede de dados móvel antes de iniciar o sign in.
+                        Desligue o Wi-Fi.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="closeModal()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { CognitoIdentityProviderClient, SignUpCommand } from "https://cdn.jsdelivr.net/npm/@aws-sdk/client-cognito-identity-provider@3/+esm";
+        window.CognitoIdentityProviderClient = CognitoIdentityProviderClient;
+        window.SignUpCommand = SignUpCommand;
+    </script>
+
+    <script>
+        // R08/F-04: values injected as JS literals use JSON.stringify server-side
+        // (jsStringLiteral), so the placeholders carry their own quoting — do NOT wrap them
+        // in quotes here, otherwise the string would be double-quoted/broken.
+        const TRANSACTION_ID = {{JS_TRANSACTION_ID}};
+        const PHONE_NUMBER = {{JS_PHONE_NUMBER}};
+        const MOBILE_CARRIER = {{JS_MOBILE_CARRIER}};
+        const MOBILE_USER_POOL_CLIENT_ID = {{JS_MOBILE_USER_POOL_CLIENT_ID}};
+        const OPEN_GATEWAY_CLIENT_ID = {{JS_OPEN_GATEWAY_CLIENT_ID}};
+        const OPEN_GATEWAY_BASE_URL = {{JS_OPEN_GATEWAY_BASE_URL}};
+        const OPEN_GATEWAY_API_URL = {{JS_OPEN_GATEWAY_API_URL}};
+        const OPEN_GATEWAY_AUTHORIZATION_URL = {{JS_OPEN_GATEWAY_AUTHORIZATION_URL}};
+        // R05 + hardening: server-resolved flow as an OPAQUE token (FLOW_A_CD = run sign-up,
+        // FLOW_B_CD = skip it). Replaces the previous IS_PHONE_NUMBER_REGISTERED boolean AND the
+        // plaintext SIGNUP_CD/SIGNIN_CD, so the page source carries no registration-status signal.
+        // NOTE: the 'SIGNUP_CD'/'SIGNIN_CD' literals passed to the API calls below are the real
+        // flowType the backend acts on — those are not the leak and must stay.
+        const RESOLVED_FLOW = {{JS_RESOLVED_FLOW}};
+        const SIGNED_STATE = {{JS_SIGNED_STATE}};
+
+        function showError(message) {
+            const button = document.getElementById('verifyBtn');
+            if (button) {
+                button.disabled = true;
+                button.textContent = 'Finalizado';
+            }
+
+            const card = document.getElementById('errorCard');
+            const label = document.getElementById('errorMessage');
+
+            if (!card || !label) return;
+
+            label.textContent = message;
+            card.style.display = 'block';
+        }
+
+        function hideError() {
+            const card = document.getElementById('errorCard');
+            if (!card) return;
+            card.style.display = 'none';
+        }
+
+        function closeModal() {
+            const modalElement = document.getElementById('networkModal');
+            const modal = bootstrap.Modal.getInstance(modalElement);
+            modal.hide();
+        }
+
+        async function callAuthCodeTransactionAPI(
+            phoneNumber,
+            flow,
+            authCodeTransactionApiUrl
+        ) {
+            const request = {
+                phoneNumber: phoneNumber,
+                deviceType: "WEB",
+                flowType: flow
+            };
+            const response = await fetch(authCodeTransactionApiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(request)
+            });
+
+            if (response.status >= 400) {
+                throw new Error(`API call failed with status ${response.status}`);
+            }
+
+            const authCodeTransactionResponse = await response.json();
+
+            return authCodeTransactionResponse;
+        }
+
+        async function requestAuthorizationCode(
+            phoneNumber,
+            transactionId,
+            flow,
+            authorizeUrl,
+            clientId,
+            scope,
+            callbackUrl,
+            state
+        ) {
+            const authUrl = `${authorizeUrl}` +
+                `?response_type=code` +
+                `&client_id=${clientId}` +
+                `&scope=${encodeURIComponent(scope)}` +
+                `&redirect_uri=${encodeURIComponent(callbackUrl)}` +
+                `&state=${state}`;
+
+            // CDS phone page: the carrier /authorize issues a cross-origin 302 to our
+            // authorizationcodecallback. On a redirected cross-origin request the browser sends
+            // Origin: null, so the response cannot be made CORS-readable without echoing `null`
+            // (a wildcard-equivalent we must not emit per R11). The phone does not need this
+            // response: for SIGNIN_CD the auth code and any failure are delivered to the desktop
+            // over WebSocket. Use no-cors so the GET + redirect still fire; the opaque response
+            // (status 0) is intentionally not inspected.
+            await fetch(authUrl, {
+                method: 'GET',
+                mode: 'no-cors',
+            });
+        }
+
+        async function signUp(
+            cognitoIdentityProviderClient,
+            phoneNumber,
+            transactionId,
+            clientId,
+        ) {
+            try {
+                await cognitoIdentityProviderClient.send(new SignUpCommand({
+                    ClientId: clientId,
+                    Username: phoneNumber,
+                    Password: crypto.randomUUID() + 'Aa1!',
+                    UserAttributes: [{ Name: 'phone_number', Value: phoneNumber }],
+                    ClientMetadata: { transactionId: transactionId }
+                }));
+            } catch (error) {
+                if (error.name === 'UsernameExistsException') {
+                    console.log('✅ User already exists');
+                } else {
+                    console.log('❌ Error: ' + error);
+                    throw error;
+                }
+            }
+        }
+
+        async function startProcess() {
+            const button = document.getElementById('verifyBtn');
+
+            button.disabled = true;
+            button.textContent = 'Processando...';
+
+            try {
+                const cognitoIdentityProviderClient = new CognitoIdentityProviderClient({
+                    region: {{JS_AWS_REGION}}
+                });
+
+                if (RESOLVED_FLOW === 'FLOW_A_CD') {
+                    const authCodeTransactionResponseSignupCds = await callAuthCodeTransactionAPI(
+                        PHONE_NUMBER,
+                        'SIGNUP_CD',
+                        `${OPEN_GATEWAY_AUTHORIZATION_URL}/authorizationcodetransactionscds`
+                    )
+
+                    await requestAuthorizationCode(
+                        PHONE_NUMBER,
+                        authCodeTransactionResponseSignupCds.transactionId,
+                        'SIGNUP_CD',
+                        `${OPEN_GATEWAY_BASE_URL}/authorize`,
+                        OPEN_GATEWAY_CLIENT_ID,
+                        'dpv:FraudPreventionAndDetection#number-verification-verify-read',
+                        `${OPEN_GATEWAY_AUTHORIZATION_URL}/authorizationcodecallback`,
+                        authCodeTransactionResponseSignupCds.state
+                    )
+
+                    await signUp(
+                        cognitoIdentityProviderClient,
+                        PHONE_NUMBER,
+                        authCodeTransactionResponseSignupCds.transactionId,
+                        MOBILE_USER_POOL_CLIENT_ID
+                    )
+                }
+
+                await requestAuthorizationCode(
+                    PHONE_NUMBER,
+                    TRANSACTION_ID,
+                    'SIGNIN_CD',
+                    `${OPEN_GATEWAY_BASE_URL}/authorize`,
+                    OPEN_GATEWAY_CLIENT_ID,
+                    'dpv:FraudPreventionAndDetection#number-verification-verify-read',
+                    `${OPEN_GATEWAY_AUTHORIZATION_URL}/authorizationcodecallback`,
+                    SIGNED_STATE
+                )
+
+                button.disabled = true;
+                button.textContent = 'Finalizado';
+            } catch (error) {
+                showError('Erro durante o sign in. Feche esta página e gere um novo QRCode.');
+            }
+        }
+
+        function formatPhoneNumber(phone) {
+            const cleaned = phone.replace(/\D/g, '');
+
+            if (cleaned.length === 11) {
+                const ddd = cleaned.slice(0, 2);
+                const firstPart = cleaned.slice(2, 7);
+                const secondPart = cleaned.slice(7);
+
+                return `(${ddd}) ${firstPart}-${secondPart}`;
+            }
+
+            if (cleaned.length === 13 && cleaned.startsWith('55')) {
+                const ddd = cleaned.slice(2, 4);
+                const firstPart = cleaned.slice(4, 9);
+                const secondPart = cleaned.slice(9);
+
+                return `+55 (${ddd}) ${firstPart}-${secondPart}`;
+            }
+
+            return phone;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = new bootstrap.Modal(document.getElementById('networkModal'));
+            modal.show();
+
+            const phoneElement = document.getElementById('formattedPhone');
+            if (phoneElement && PHONE_NUMBER) {
+                phoneElement.textContent = formatPhoneNumber(PHONE_NUMBER);
+            }
+
+            let remaining = 4 * 60;
+            const countdownEl = document.getElementById('countdown');
+            const interval = setInterval(function () {
+                remaining--;
+                const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+                const s = String(remaining % 60).padStart(2, '0');
+                countdownEl.textContent = m + ':' + s;
+                if (remaining <= 0) {
+                    clearInterval(interval);
+                    const btn = document.getElementById('verifyBtn');
+                    btn.disabled = true;
+                    btn.textContent = 'Tempo Expirado'
+                    countdownEl.parentElement.classList.replace('text-muted', 'text-danger');
+                }
+            }, 1000);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

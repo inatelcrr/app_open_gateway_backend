@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "paths": {
+      "$amplify/*": [
+        "../.amplify/generated/*"
+      ],
+      /*"opengatewaylayer": [
+        "../../../infra_cdk/mobile_app/layers/open_gateway/open-gateway",
+        "../../infra_cdk/mobile_app/layers/open_gateway",
+        
+        "../../../infra_cdk/mobile_app/layers/location-service/location-service",
+        "../../infra_cdk/mobile_app/layers/location-service",
+        "../../../infra_cdk/mobile_app/layers/carrier_lookup/carrier-lookup",
+        "../../infra_cdk/mobile_app/layers/carrier_lookup",
+        "../../../infra_cdk/alarms/layers/throttling_layer/throttling-layer",
+        "../../infra_cdk/alarms/layers/throttling_layer",
+      ],*/
+    }
+  }
+}

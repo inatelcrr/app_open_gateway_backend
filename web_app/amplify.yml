@@ -1,0 +1,61 @@
+version: 1
+applications:
+  - backend:
+      phases:
+        preBuild:
+          commands:
+            - nvm install 22
+            - nvm use 22
+            - npm install --package-lock-only
+            - npm ci --cache .npm --prefer-offline --include=optional
+            - cd ../infra_cdk/mobile_app/layers/open_gateway
+            - npm ci --cache .npm --prefer-offline --include=optional
+            - cd ../../../../web_app
+            - cd ../infra_cdk/mobile_app/layers/open_gateway_demo
+            - npm ci --cache .npm --prefer-offline --include=optional
+            - cd ../../../../web_app
+            - cd ../infra_cdk/mobile_app/layers/user_phone_info                   
+            - npm ci --cache .npm --prefer-offline --include=optional
+            - cd ../../../../web_app
+            - cd ../infra_cdk/mobile_app/layers/authorization_code
+            - npm ci --cache .npm --prefer-offline --include=optional
+            - cd ../../../../web_app
+            - cd ../infra_cdk/mobile_app/layers/carrier_lookup
+            - npm ci --cache .npm --prefer-offline --include=optional
+            - cd ../../../../web_app
+            - cd ../infra_cdk/mobile_app/layers/location-service
+            - npm ci --cache .npm --prefer-offline --include=optional
+            - cd ../../../../web_app
+            - cd ../infra_cdk/alarms/layers/throttling_layer
+            - npm ci --cache .npm --prefer-offline --include=optional
+            - cd ../../../../web_app
+        build:
+          commands:
+            - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - nvm use 22
+            - npm ci --cache .npm --prefer-offline --include=optional
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: .next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .next/cache/**/*
+          - .npm/**/*
+          - node_modules/**/*
+          - ../infra_cdk/mobile_app/layers/open_gateway/node_modules/**/*
+          - ../infra_cdk/mobile_app/layers/user_phone_info/node_modules/**/*
+          - ../infra_cdk/mobile_app/layers/open_gateway_demo/node_modules/**/*
+          - ../infra_cdk/mobile_app/layers/authorization_code/node_modules/**/*
+          - ../infra_cdk/mobile_app/layers/carrier_lookup/node_modules/**/*
+          - ../infra_cdk/mobile_app/layers/location-service/node_modules/**/*
+          - ../infra_cdk/alarms/layers/throttling_layer/node_modules/**/*
+          - ../infra_cdk/alarms/layers/throttling_layer/node_modules/**/*
+    appRoot: web_app

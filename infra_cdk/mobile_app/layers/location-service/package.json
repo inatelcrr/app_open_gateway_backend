@@ -1,0 +1,12 @@
+{
+  "name": "locationservicelayer",
+  "version": "1.0.0",
+  "main": "location-service.js",
+  "types": "location-service.d.ts",
+  "dependencies": {
+    "@aws-sdk/client-geo-places": "^3.947.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

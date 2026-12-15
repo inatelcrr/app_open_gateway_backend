@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <script>
+            if (window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+        </script>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+        <title>Verificação de Número - Open Gateway</title>
+    </head>
+
+    <header>
+        <nav class="navbar navbar-dark bg-primary">
+            <div class="container-xl">
+                <div class="d-flex justify-content-between w-100">
+                    <div class="d-flex align-items-center">
+                        <h6 class="navbar-brand mb-0" style="font-family: monospace; font-weight: 700; letter-spacing: 0.3rem;">
+                            xGMobile Inatel
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <body>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" integrity="sha384-l4UPAMHGzl7zwogLW4nOwaU2XTk6oiM1jhCRQstZEndoIiA2I5bg6fST3wzBSRBD" crossorigin="anonymous">
+        
+        <div class="container" style="max-width: 768px; padding: 2rem 0;">
+            <div class="card shadow" style="border-radius: 8px;">
+                <div class="card-body p-4">
+
+                    <div class="text-center mb-4">
+                        <i class="bi bi-shield-check text-primary" style="font-size: 3.75rem;"></i>
+                        <h1 class="h4 mt-3 mb-2">Verificação de Número</h1>
+                        <p class="text-muted">Validação via Open Gateway</p>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="row g-3 justify-content-center">
+                        <div class="col-12 col-md-6">
+                            <div class="card border">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="bi bi-telephone text-primary me-2"></i>
+                                        <h6 class="mb-0">Número de Telefone</h6>
+                                    </div>
+                                    <h5 class="text-primary" id="formattedPhone">{{PHONE_NUMBER}}</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="card border">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="bi bi-broadcast text-primary me-2"></i>
+                                        <h6 class="mb-0">Operadora</h6>
+                                    </div>
+                                    <h5 class="text-primary" id="formattedPhone">{{MOBILE_CARRIER}}</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="card border">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="bi bi-info-circle text-info me-2"></i>
+                                        <h6 class="mb-0">Transaction ID</h6>
+                                    </div>
+                                    <small class="font-monospace bg-light p-2 rounded d-block" style="word-break: break-all;">
+                                        {{TRANSACTION_ID}}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="button" class="btn btn-primary btn-lg px-4" onclick="startVerification()" id="verifyBtn">
+                            <i class="bi bi-shield-check me-2"></i>
+                            Validar Número
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="networkModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Atenção</h5>
+                    </div>
+                    <div class="modal-body">
+                        <p>Certifique-se de estar conectado pela sua rede móvel para realizar a validação. Desligue o Wi-Fi.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" onclick="closeModal()">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // R08/F-04: JS-literal values are injected via JSON.stringify (jsStringLiteral),
+            // so placeholders carry their own quotes — do NOT wrap them in quotes here.
+            const TRANSACTION_ID = {{JS_TRANSACTION_ID}};
+            const PHONE_NUMBER = {{JS_PHONE_NUMBER}};
+            const OPEN_GATEWAY_AUTHORIZATION_REDIRECT_URI = {{JS_OPEN_GATEWAY_AUTHORIZATION_REDIRECT_URI}};
+            const AUTHORIZATION_CODE_FLOW = {{JS_AUTHORIZATION_CODE_FLOW}};
+            const OPEN_GATEWAY_CLIENT_ID = {{JS_OPEN_GATEWAY_CLIENT_ID}};
+            const OPEN_GATEWAY_BASE_URL = {{JS_OPEN_GATEWAY_BASE_URL}};
+
+            function closeModal() {
+                const modalElement = document.getElementById('networkModal');
+                const modal = bootstrap.Modal.getInstance(modalElement);
+                modal.hide();
+            }
+
+            async function startVerification() {
+                const button = document.getElementById('verifyBtn');
+
+                button.disabled = true;
+                button.textContent = 'Verificando...';
+
+                try {
+                    let clientId = OPEN_GATEWAY_CLIENT_ID;
+                    let apiScope = "dpv:FraudPreventionAndDetection#number-verification-verify-read";
+                    let myCallbackEndpoint = OPEN_GATEWAY_AUTHORIZATION_REDIRECT_URI;
+
+                    const encodedState = btoa(JSON.stringify({
+                        phoneNumber: PHONE_NUMBER,
+                        transactionId: TRANSACTION_ID,
+                        authorizationCodeFlow: AUTHORIZATION_CODE_FLOW,
+                    })).toString('base64');
+
+                    const params = {
+                        client_id: clientId,
+                        response_type: "code",
+                        scope: apiScope,
+                        redirect_uri: myCallbackEndpoint,
+                        state: encodedState
+                    };
+
+                    const queryString = new URLSearchParams(params).toString();
+                    const url = `${OPEN_GATEWAY_BASE_URL}/authorize?${queryString}`;
+
+                    const response = await fetch(url, {
+                        method: "GET",
+                        headers: {
+                            'accept': 'application/json',
+                        },
+                    });
+
+                } catch (error) {
+                    button.disabled = false;
+                    button.textContent = 'Validar Número';
+                }
+            }
+
+            function formatPhoneNumber (phone) {
+                const cleaned = phone.replace(/\D/g, '');
+
+                if (cleaned.length === 11) {
+                    const ddd = cleaned.slice(0, 2);
+                    const firstPart = cleaned.slice(2, 7);
+                    const secondPart = cleaned.slice(7);
+
+                    return `(${ddd}) ${firstPart}-${secondPart}`;
+                }
+
+                if (cleaned.length === 13 && cleaned.startsWith('55')) {
+                    const ddd = cleaned.slice(2, 4);
+                    const firstPart = cleaned.slice(4, 9);
+                    const secondPart = cleaned.slice(9);
+
+                    return `+55 (${ddd}) ${firstPart}-${secondPart}`;
+                }
+
+                return phone;
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const modal = new bootstrap.Modal(document.getElementById('networkModal'));
+                modal.show();
+                
+                const phoneElement = document.getElementById('formattedPhone');
+                if (phoneElement && PHONE_NUMBER) {
+                    phoneElement.textContent = formatPhoneNumber(PHONE_NUMBER);
+                }
+            });
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    </body>
+
+</html>

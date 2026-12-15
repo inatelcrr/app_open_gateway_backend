@@ -1,0 +1,102 @@
+npm warn config optional Use `--omit=optional` to exclude optional dependencies, or
+npm warn config `--include=optional` to include them.
+npm warn config
+npm warn config       Default value does install optional deps unless otherwise omitted.
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @aws-amplify/backend-output-schemas@1.8.0
+npm warn Found: zod@3.25.17
+npm warn node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/backend-output-schemas/node_modules/zod
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer zod@"3.25.17" from @aws-amplify/backend-output-schemas@1.8.0
+npm warn node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/backend-output-schemas
+npm warn   bundled @aws-amplify/backend-output-schemas@"^1.0.0" from @aws-amplify/data-construct@1.17.8
+npm warn   node_modules/@aws-amplify/data-construct
+npm warn   2 more (@aws-amplify/ai-constructs, @aws-amplify/backend-output-storage)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @aws-amplify/backend-output-schemas@1.8.0
+npm warn Found: zod@3.25.17
+npm warn node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/backend-output-schemas/node_modules/zod
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer zod@"3.25.17" from @aws-amplify/backend-output-schemas@1.8.0
+npm warn node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/backend-output-schemas
+npm warn   bundled @aws-amplify/backend-output-schemas@"^1.0.0" from @aws-amplify/graphql-api-construct@1.22.3
+npm warn   node_modules/@aws-amplify/graphql-api-construct
+npm warn   2 more (@aws-amplify/ai-constructs, @aws-amplify/backend-output-storage)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @xstate/react@3.2.2
+npm warn Found: react@19.1.2
+npm warn node_modules/react
+npm warn   react@"19.1.2" from the root project
+npm warn   52 more (@aws-amplify/ui-react, @aws-amplify/ui-react-core, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^16.8.0 || ^17.0.0 || ^18.0.0" from @xstate/react@3.2.2
+npm warn node_modules/@aws-amplify/ui-react-core/node_modules/@xstate/react
+npm warn   @xstate/react@"^3.2.2" from @aws-amplify/ui-react-core@3.6.6
+npm warn   node_modules/@aws-amplify/ui-react-core
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^16.8.0 || ^17.0.0 || ^18.0.0" from @xstate/react@3.2.2
+npm warn   node_modules/@aws-amplify/ui-react-core/node_modules/@xstate/react
+npm warn     @xstate/react@"^3.2.2" from @aws-amplify/ui-react-core@3.6.6
+npm warn     node_modules/@aws-amplify/ui-react-core
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @xstate/react@3.2.2
+npm warn Found: react@19.1.2
+npm warn node_modules/react
+npm warn   react@"19.1.2" from the root project
+npm warn   52 more (@aws-amplify/ui-react, @aws-amplify/ui-react-core, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^16.8.0 || ^17.0.0 || ^18.0.0" from @xstate/react@3.2.2
+npm warn node_modules/@aws-amplify/ui-react/node_modules/@xstate/react
+npm warn   @xstate/react@"^3.2.2" from @aws-amplify/ui-react@6.15.6
+npm warn   node_modules/@aws-amplify/ui-react
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^16.8.0 || ^17.0.0 || ^18.0.0" from @xstate/react@3.2.2
+npm warn   node_modules/@aws-amplify/ui-react/node_modules/@xstate/react
+npm warn     @xstate/react@"^3.2.2" from @aws-amplify/ui-react@6.15.6
+npm warn     node_modules/@aws-amplify/ui-react
+npm error code 1
+npm error path /app/node_modules/cypress
+npm error command failed
+npm error command sh -c node dist/index.js --exec install
+npm error node:internal/modules/cjs/loader:1433
+npm error   throw err;
+npm error   ^
+npm error
+npm error Error: Cannot find module 'untildify'
+npm error Require stack:
+npm error - /app/node_modules/cypress/dist/xvfb-BKRGwxlS.js
+npm error - /app/node_modules/cypress/dist/index.js
+npm error     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+npm error     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+npm error     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+npm error     at Function._load (node:internal/modules/cjs/loader:1216:25)
+npm error     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+npm error     at Module.require (node:internal/modules/cjs/loader:1527:12)
+npm error     at require (node:internal/modules/helpers:147:16)
+npm error     at Object.<anonymous> (/app/node_modules/cypress/dist/xvfb-BKRGwxlS.js:27:17)
+npm error     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+npm error     at Object..js (node:internal/modules/cjs/loader:1913:10)
+npm error     at Module.load (node:internal/modules/cjs/loader:1505:32)
+npm error     at Function._load (node:internal/modules/cjs/loader:1309:12)
+npm error     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+npm error     at Module.require (node:internal/modules/cjs/loader:1527:12)
+npm error     at require (node:internal/modules/helpers:147:16)
+npm error     at Object.<anonymous> (/app/node_modules/cypress/dist/index.js:5:12) {
+npm error   code: 'MODULE_NOT_FOUND',
+npm error   requireStack: [
+npm error     '/app/node_modules/cypress/dist/xvfb-BKRGwxlS.js',
+npm error     '/app/node_modules/cypress/dist/index.js'
+npm error   ]
+npm error }
+npm error
+npm error Node.js v22.23.3
+npm error A complete log of this run can be found in: /app/.npm/_logs/2026-10-16T19_23_25_583Z-debug-0.log
+EXIT=1

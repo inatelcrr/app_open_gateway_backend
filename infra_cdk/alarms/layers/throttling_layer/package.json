@@ -1,0 +1,14 @@
+{
+  "name": "throttlinglayer",
+  "version": "1.0.0",
+  "main": "throttling-layer.js",
+  "types": "throttling-layer.d.ts",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.946.0",
+    "@aws-sdk/lib-dynamodb": "^3.946.0",
+    "@aws-sdk/client-sqs": "^3.946.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

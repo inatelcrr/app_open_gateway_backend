@@ -1,0 +1,14 @@
+{
+  "name": "carrierlookuplayer",
+  "version": "1.0.0",
+  "main": "carrier-lookup.js",
+  "types": "carrier-lookup.d.ts",
+  "dependencies": {
+    "@aws-sdk/client-pinpoint-sms-voice-v2": "^3.947.0",
+    "@aws-sdk/client-geo-places": "^3.947.0",
+    "@aws-sdk/client-sqs": "^3.946.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

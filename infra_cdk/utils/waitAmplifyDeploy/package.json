@@ -1,0 +1,13 @@
+{
+    "scripts": {
+        "build": "tsc",
+        "start": "node waitAmplifyDeploy.js"
+    },
+    "devDependencies": {
+        "@aws-sdk/client-amplify": "^3.787.0"
+    },
+    "dependencies": {
+        "@types/node": "22.7.9",
+        "typescript": "~5.6.3"
+    }
+}
