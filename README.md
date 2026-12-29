@@ -1,6 +1,6 @@
 # Open Gateway xGMobile Backend
 
-🇺🇸 [Read in English](README.md). O README principal é o `README.md`; este arquivo é a versão em português.
+🇺🇸 [Read in English](README.en.md).
 
 Backend e aplicações web do projeto de demonstração **Open Gateway** (CAMARA). O repositório reúne o aplicativo web (Next.js + AWS Amplify Gen 2), um dashboard que acompanha leads por *source tag* e a infraestrutura em AWS CDK que provisiona as APIs usadas pelos apps Android e iOS e o pipeline de implantação.
 
