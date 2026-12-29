@@ -1,6 +1,6 @@
 # Open Gateway xGMobile Backend
 
-🇧🇷 [Leia em português](README.pt-BR.md)
+🇧🇷 [Leia em português](README.md)
 
 Backend and web applications of the **Open Gateway** (CAMARA) demo project. The repository holds the web app (Next.js + AWS Amplify Gen 2), a dashboard that tracks leads by *source tag*, and the AWS CDK infrastructure that provisions the APIs used by the Android and iOS apps and the deployment pipeline.
 
