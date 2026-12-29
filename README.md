@@ -1,10 +1,16 @@
-# Open Gateway xGMobile Backend
+# Aplicação de backend de exemplo, para hospedar na AWS, utilizando Open Gateway
 
 🇺🇸 [Read in English](README.en.md).
 
 Backend e aplicações web do projeto de demonstração **Open Gateway** (CAMARA). O repositório reúne o aplicativo web (Next.js + AWS Amplify Gen 2), um dashboard que acompanha leads por *source tag* e a infraestrutura em AWS CDK que provisiona as APIs usadas pelos apps Android e iOS e o pipeline de implantação.
 
-Desenvolvido pelo xGMobile - Centro de Competência EMBRAPII Inatel em Redes 5G e 6G.
+· Desenvolvido pelo xGMobile - Centro de Competência EMBRAPII Inatel em Redes 5G e 6G.
+
+📖 Deseja conhecer mais sobre Open Gateway? Conheça nossos **cursos de capacitação online**:
+- [Capacitação em Open Gateway - Android](https://online.inatel.br/curso/capacitacao-em-open-gateway-android/)
+- [Capacitação em Open Gateway - iOS](https://online.inatel.br/curso/capacitacao-em-open-gateway-ios/)
+
+Tags: Open Gateway, AWS, AWS Cloud Development Kit, AWS Lambda, TypeScript
 
 ## Componentes
 
