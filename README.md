@@ -10,6 +10,10 @@ Backend e aplicações web do projeto de demonstração **Open Gateway** (CAMARA
 - [Capacitação em Open Gateway - Android](https://online.inatel.br/curso/capacitacao-em-open-gateway-android/)
 - [Capacitação em Open Gateway - iOS](https://online.inatel.br/curso/capacitacao-em-open-gateway-ios/)
 
+Os projetos dos aplicativos para dispositivos móveis se encontram nos seguintes repositórios:
+- [Aplicativo Android](https://github.com/inatelcrr/app_open_gateway_android-)
+- [Aplicativo iOS](https://github.com/inatelcrr/app_open_gateway_ios)
+
 Tags: Open Gateway, AWS, AWS Cloud Development Kit, AWS Lambda, TypeScript
 
 ## Componentes
